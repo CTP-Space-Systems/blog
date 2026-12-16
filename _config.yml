@@ -1,0 +1,7 @@
+title: CTP Space Systems Founder Blog
+description: Founder blog of CTP Space Systems, by Resofactor.
+url: "https://ctp-space-systems.github.io"
+baseurl: "/blog"
+markdown: kramdown
+permalink: /:year/:month/:day/:title/
+exclude: [README.md]

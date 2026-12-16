@@ -1,2 +1,25 @@
-# blog
-CTP Space Systems Founder Blog (Jekyll, theme-bridged)
+# blog.github.io
+
+CTP Space Systems Founder Blog site
+
+The public founder blog of CTP Space Systems, built with Jekyll and wrapped in the
+CTP Space Systems site themes via a theme bridge sharing the main site's saved theme.
+
+Live site: https://ctp-space-systems.github.io/blog/
+
+CTP Space Systems is part of the CTPVerse, a network of sites built around Conscious
+Translational Physics (CTP).
+
+Part of the CTPVerse: https://ctpverse.github.io/
+
+## Posting
+
+Add a markdown file to `_posts/` named `YYYY-MM-DD-title.md` with front matter:
+
+    ---
+    layout: post
+    title: Post title
+    ---
+
+Commit to `main`; GitHub Pages rebuilds and the post goes live. No blog login —
+posting is controlled by GitHub repo access.
