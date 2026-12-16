@@ -3,7 +3,7 @@
 CTP Space Systems Founder Blog site
 
 The public founder blog of CTP Space Systems, built with Jekyll and wrapped in the
-CTP Space Systems site masthead, nav, footer and themes. Header, footer and
+CTP Space Systems site masthead, nav, left/right rails, footer and themes. Header, footer and
 stylesheet are copied from the main site source by
 `founder-blogs/build_blogs.py`; the theme bridge shares the main site's
 saved theme (same origin).
