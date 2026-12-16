@@ -1,59 +1,278 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="midnight" data-width="nuke">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex,nofollow">
 <title>Write — CTP Space Systems Founder Blog</title>
+<link rel="icon" href="/assets/ctpverse/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>(function(){try{var VALID=['ctp-phase-i','club-ctp-light','club-ctp-medium','club-ctp-medium-dark','club-ctp-dark','calamares','light','medium','eos','eos-light','eos-medium','eos-medium-dark','eos-dark','space-cadet-light','space-cadet-medium','space-cadet-medium-dark','space-cadet-dark','founder','founder-light','founder-medium','founder-medium-dark','founder-dark','midnight-blue','midnight','ctpeteams','ctpeteams-ii','ctpenn','ctpenn-ii','tecknotronic-psy','tecknotronic-matrix','ctpix','cdomain-light','cdomain-medium','cdomain-medium-dark','cdomain-dark','cdomain-singularity','cdomain-singularity-light','cdomain-singularity-medium','cdomain-singularity-medium-dark','cdomain-singularity-dark','frey-light','frey-medium','frey-medium-dark','frey-dark','dark','nuke-dark','matrix','amber','catppuccin','cerulean','synthwave','dracula','nord','cyberpunk','tokyonight','solarized','void-signal','plasma-field','cathode-green','deep-current','convergence','convergence-light','convergence-medium','convergence-medium-dark','convergence-dark','corporate','l-files-dark','l-files-white','l-files-ctp-light','l-files-ctp-medium','l-files-ctp-medium-dark','l-files-ctp-dark'];
+var t=localStorage.getItem('ctp-space-systems-theme');
+if(t&&VALID.indexOf(t)>-1)document.documentElement.setAttribute('data-theme',t);
+var w=localStorage.getItem('ctp-width');
+if(w==='full'||w==='nuke')document.documentElement.setAttribute('data-width',w);
+}catch(e){}})();</script>
+<link rel="stylesheet" href="/blog/assets/css/site.css">
+<link rel="stylesheet" href="/blog/assets/css/blog.css">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#f2f6fc;font:18px/1.55 system-ui,Segoe UI,Arial,sans-serif}
-header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:14px 20px;background:#101c33;border-bottom:3px solid #2f6fd0;position:sticky;top:0;z-index:5}
-header h1{font-size:24px;margin:0;letter-spacing:.04em}
-input[type=text],input[type=date],input[type=password],textarea{background:#0b1220;color:#fff;border:2px solid #46648f;border-radius:8px;padding:10px 12px;font-size:18px}
-button{background:#1d2c47;color:#fff;border:2px solid #46648f;border-radius:8px;padding:10px 16px;font-size:17px;font-weight:700;cursor:pointer}
-button:hover{border-color:#7fb0ef}
-button.primary{background:#2f6fd0;border-color:#7fb0ef;font-size:19px;padding:12px 22px}
-button.warn{background:#5a3410;border-color:#c98a3a}
-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;padding:18px;max-width:1600px;margin:0 auto}
-@media(max-width:900px){main{grid-template-columns:1fr}}
-.card{background:#101c33;border:2px solid #2a4066;border-radius:12px;padding:18px}
-label{display:block;font-weight:700;margin:14px 0 6px}
-label:first-child{margin-top:0}
-#title{width:100%;font-size:26px;font-weight:700;padding:14px}
-.row{display:flex;flex-wrap:wrap;gap:12px}.row>div{flex:1;min-width:180px}.row input{width:100%}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
-.toolbar button{min-width:48px;padding:8px 12px}
-#body{min-height:420px;background:#fff;color:#111;border-radius:8px;padding:20px;font-size:20px;line-height:1.65;outline:none}
-#body:focus{box-shadow:0 0 0 3px #2f6fd0}
-#body img{max-width:100%}
-#source{width:100%;min-height:420px;font-family:ui-monospace,Consolas,monospace;font-size:16px;display:none}
-.meta{opacity:.85;font-size:15px;margin-top:10px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:center}
-#status{font-weight:700;margin-top:14px;min-height:28px}
-#status a{color:#8fc0ff}
-.preview{background:#fff;color:#111;border-radius:8px;padding:24px;min-height:420px}
-.preview h2{font-size:32px;line-height:1.2;margin:0 0 8px}
-.preview .pmeta{color:#555;margin-bottom:18px}
-.preview img{max-width:100%}
-details{margin-top:18px;border-top:1px solid #2a4066;padding-top:12px}
-summary{cursor:pointer;font-weight:700;font-size:18px}
-#posts{list-style:none;padding:0;margin:10px 0}
-#posts li{padding:10px 0;border-bottom:1px solid #2a4066;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-#posts a{color:#8fc0ff}
-.small{font-size:15px;opacity:.9}
+#founderEditor{font-size:18px;line-height:1.55}
+#founderEditor *{box-sizing:border-box}
+#founderEditor .editor-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+#founderEditor input[type=text],#founderEditor input[type=date],#founderEditor input[type=password],#founderEditor textarea{background:var(--bg,#0b1220);color:var(--text,#fff);border:2px solid var(--line,#46648f);border-radius:8px;padding:10px 12px;font-size:18px}
+#founderEditor button{background:var(--surface,#1d2c47);color:var(--text,#fff);border:2px solid var(--line,#46648f);border-radius:8px;padding:10px 16px;font-size:17px;font-weight:700;cursor:pointer}
+#founderEditor button:hover{border-color:var(--link-hover,#7fb0ef)}
+#founderEditor button.primary{background:var(--link,#2f6fd0);border-color:var(--link-hover,#7fb0ef);color:#fff;font-size:19px;padding:12px 22px}
+#founderEditor button.warn{background:#5a3410;border-color:#c98a3a;color:#fff}
+#founderEditor .editor-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+#founderEditor .card{background:var(--surface,#101c33);border:2px solid var(--border-soft,#2a4066);border-radius:12px;padding:18px}
+#founderEditor label{display:block;font-weight:700;margin:14px 0 6px}
+#founderEditor label:first-child{margin-top:0}
+#founderEditor #title{width:100%;font-size:26px;font-weight:700;padding:14px}
+#founderEditor .row{display:flex;flex-wrap:wrap;gap:12px}
+#founderEditor .row>div{flex:1;min-width:180px}
+#founderEditor .row input{width:100%}
+#founderEditor .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+#founderEditor .toolbar button{min-width:48px;padding:8px 12px}
+#founderEditor #body{min-height:420px;background:#fff;color:#111;border-radius:8px;padding:20px;font-size:20px;line-height:1.65;outline:none}
+#founderEditor #body:focus{box-shadow:0 0 0 3px var(--link,#2f6fd0)}
+#founderEditor #body.dragover{box-shadow:0 0 0 4px var(--link-hover,#7fb0ef)}
+#founderEditor #body img{max-width:100%;height:auto}
+#founderEditor #source{width:100%;min-height:420px;font-family:ui-monospace,Consolas,monospace;font-size:16px;display:none}
+#founderEditor .meta{opacity:.85;font-size:15px;margin-top:10px}
+#founderEditor .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:center}
+#founderEditor #status{font-weight:700;margin-top:14px;min-height:28px;overflow-wrap:anywhere}
+#founderEditor #status a{color:var(--link-hover,#8fc0ff)}
+#founderEditor .preview{background:#fff;color:#111;border-radius:8px;padding:24px;min-height:300px;overflow-wrap:anywhere}
+#founderEditor .preview h2{font-size:32px;line-height:1.2;margin:0 0 8px;color:#111}
+#founderEditor .preview .pmeta{color:#555;margin-bottom:18px}
+#founderEditor .preview img{max-width:100%;height:auto}
+#founderEditor details{margin-top:18px;border-top:1px solid var(--border-soft,#2a4066);padding-top:12px}
+#founderEditor summary{cursor:pointer;font-weight:700;font-size:18px}
+#founderEditor #posts{list-style:none;padding:0;margin:10px 0}
+#founderEditor #posts li{padding:10px 0;border-bottom:1px solid var(--border-soft,#2a4066);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#founderEditor #posts a{color:var(--link-hover,#8fc0ff)}
+#founderEditor .small{font-size:15px;opacity:.9}
+body.editor-standalone{margin:0;background:#0b1220;color:#f2f6fc;font:18px/1.55 system-ui,Segoe UI,Arial,sans-serif}
+body.editor-standalone #founderEditor{max-width:980px;margin:0 auto;padding:18px}
+body.editor-standalone .editor-title{font-size:24px;font-weight:800;letter-spacing:.04em;margin:0 0 16px}
 </style>
+<script src="/blog/assets/js/theme.js"></script>
 </head>
-<body>
-<header>
-<h1>✎ CTP Space Systems Founder Blog — Write</h1>
+<body id="top">
+<div class="site-shell">
+    <header class="masthead">
+      <div class="logo-mark" role="img" aria-label="CTP">CTP</div>
+      <div class="wordmark">
+        <div class="name">CTP Space Systems<sup style="font-size:14px; letter-spacing:0;">™</sup></div>
+        <div class="tag">CTP Gravitic Propulsion™ spacecraft — interstellar travel within the next 10–15 years.</div>
+      </div>
+      <div class="head-right signin-area">
+        <a class="signin-btn" href="#">Sign in</a>
+        <a class="join-btn" href="#">Join</a>
+        <div class="signin-note">One login across the CTPVerse · <a href="https://club-ctp.github.io/" target="_blank" rel="noopener">Club CTP</a></div>
+      </div>
+    </header>
+    <nav class="topnav" aria-label="Main navigation">
+      <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/#featured-vessel">Vessels</a>
+      <a href="/#mission-status">Missions</a>
+      <a href="/press/">Press Room</a>
+      <a href="/interviews/">Interviews</a>
+      <a href="/investors/">Investors</a>
+            <a href="/blog/">Founder Blog</a>
+      <a href="/blog/editor.html">✎ Write</a>
+      </div>
+      <div class="nav-controls">
+        <div class="theme-picker">
+          <label for="siteModeSelect">Site Mode</label>
+          <select id="siteModeSelect" aria-label="Site mode">
+            <option value="wide">Wide</option>
+            <option value="nuke" selected>Nuke</option>
+            <option value="corporate">Corporate</option>
+          </select>
+        </div>
+        <div class="theme-picker">
+          <label for="themeSelect">Theme</label>
+          <select id="themeSelect" aria-label="Site theme">
+            <option value="ctp-phase-i">CTP Phase I</option>
+            <option value="club-ctp-light">Club CTP Light</option>
+            <option value="club-ctp-medium">Club CTP Medium</option>
+            <option value="club-ctp-medium-dark">Club CTP Medium Dark</option>
+            <option value="club-ctp-dark">Club CTP Dark</option>
+            <option value="calamares">CTP-EOS Calamares</option>
+            <option value="eos">CTP-EOS Cynamic</option>
+            <option value="eos-light">CTP-EOS Light</option>
+            <option value="eos-medium">CTP-EOS Medium</option>
+            <option value="eos-medium-dark">CTP-EOS Medium Dark</option>
+            <option value="eos-dark">CTP-EOS Dark</option>
+            <option value="space-cadet-light">CTP Space Cadet Light</option>
+            <option value="space-cadet-medium">CTP Space Cadet Medium</option>
+            <option value="space-cadet-medium-dark">CTP Space Cadet Medium Dark</option>
+            <option value="space-cadet-dark">CTP Space Cadet Dark</option>
+            <option value="founder">CTP Founder</option>
+            <option value="founder-light">CTP Founder Light</option>
+            <option value="founder-medium">CTP Founder Medium</option>
+            <option value="founder-medium-dark">CTP Founder Medium Dark</option>
+            <option value="founder-dark">CTP Founder Dark</option>
+            <option value="midnight-blue">CTP Midnight Blue</option>
+            <option value="midnight" selected>CTP Midnight</option>
+            <option value="ctpeteams">CTPETEAMS</option>
+            <option value="ctpeteams-ii">CTPETEAMS II</option>
+            <option value="ctpenn">CTPENN</option>
+            <option value="ctpenn-ii">CTPENN II</option>
+            <option value="tecknotronic-psy">CTP Tecknotronic Psy</option>
+            <option value="tecknotronic-matrix">CTP Tecknotronic Matrix</option>
+            <option value="ctpix">CTPIX</option>
+            <option value="cdomain-light">C-domain Light</option>
+            <option value="cdomain-medium">C-domain Medium</option>
+            <option value="cdomain-medium-dark">C-domain Medium Dark</option>
+            <option value="cdomain-dark">C-domain Dark</option>
+            <option value="cdomain-singularity">CTP C-domain Singularity</option>
+            <option value="cdomain-singularity-light">CTP C-domain Singularity Light</option>
+            <option value="cdomain-singularity-medium">CTP C-domain Singularity Medium</option>
+            <option value="cdomain-singularity-medium-dark">CTP C-domain Singularity Medium Dark</option>
+            <option value="cdomain-singularity-dark">CTP C-domain Singularity Dark</option>
+            <option value="frey-light">Frey Light</option>
+            <option value="frey-medium">Frey Medium</option>
+            <option value="frey-medium-dark">Frey Medium Dark</option>
+            <option value="frey-dark">Frey Dark</option>
+            <option value="light">CTP Light</option>
+            <option value="medium">CTP Medium</option>
+            <option value="dark">CTP Dark</option>
+            <option value="nuke-dark">CTP Nuke Dark</option>
+            <option value="matrix">CTP Matrix</option>
+            <option value="amber">CTP Amber</option>
+            <option value="catppuccin">CTP Catppuccin</option>
+            <option value="cerulean">CTP Cerulean</option>
+            <option value="synthwave">CTP Synthwave</option>
+            <option value="dracula">CTP Dracula</option>
+            <option value="nord">CTP Nord</option>
+            <option value="cyberpunk">CTP Cyberpunk</option>
+            <option value="tokyonight">CTP Tokyo Night</option>
+            <option value="solarized">CTP Solarized</option>
+            <option value="void-signal">CTP Void Signal</option>
+            <option value="plasma-field">CTP Plasma Field</option>
+            <option value="cathode-green">CTP Cathode Green</option>
+            <option value="deep-current">CTP Deep Current</option>
+            <option value="convergence">CTP Convergence</option>
+            <option value="convergence-light">CTP Convergence Light</option>
+            <option value="convergence-medium">CTP Convergence Medium</option>
+            <option value="convergence-medium-dark">CTP Convergence Medium Dark</option>
+            <option value="convergence-dark">CTP Convergence Dark</option>
+            <option value="corporate">CTP Corporate</option>
+            <option value="l-files-dark">CTP L-Files News Dark</option>
+            <option value="l-files-white">CTP L-Files News Light</option>
+            <option value="l-files-ctp-light">CTP L-Files Light</option>
+            <option value="l-files-ctp-medium">CTP L-Files Medium</option>
+            <option value="l-files-ctp-medium-dark">CTP L-Files Medium Dark</option>
+            <option value="l-files-ctp-dark">CTP L-Files Dark</option>
+          </select>
+        </div>
+      </div>
+    </nav>
+
+<div class="layout">
+      <aside class="col col-left">
+        <section class="module" aria-label="CTP Space Systems Organization">
+          <div class="module-title">CTP Space Systems Organization</div>
+          <div class="module-body" style="line-height:0;"><a href="https://github.com/ctp-space-systems" target="_blank" rel="noopener" title="CTP Space Systems on GitHub — visit the organization page"><picture><source media="(max-width: 800px)" srcset="/assets/branding/ctp-space-systems-org-avatar-800.jpg" /><img src="/assets/branding/ctp-space-systems-org-avatar.jpg" alt="CTP Space Systems" width="200" height="200" style="display:block; width:100%; height:auto;" loading="lazy" /></picture></a></div>
+        </section>
+        <section class="module" aria-label="Main menu">
+          <div class="module-title">Main Menu</div>
+          <ul class="menu">
+            <li><a href="#top">Home</a></li>
+            <li><a href="#featured-vessel">Vessels</a></li>
+            <li><a href="#science">The Science</a></li>
+            <li><a href="https://ctp-eos.github.io/" target="_blank" rel="noopener">CTP-EOS</a></li>
+            <li><a href="#mission-status">The Facility</a></li>
+            <li><a href="/press/">Press Room</a></li>
+            <li><a href="/interviews/">Interviews</a></li>
+            <li><a href="/news/">News</a></li>
+            <li><a href="/blog/">Founder Blog</a></li>
+            <li><a href="/ufo-uap-tranche/">UFO UAP tranche</a></li>
+            <li><a href="/investors/">Investors</a></li>
+            <li><a href="#uap-investment-documents">UAP Investment Documents</a></li>
+            <li><a href="#vision">About</a></li>
+            <li><a href="mailto:info@ctp-energy.com">Contact</a></li>
+            <li><a href="/dev-record/">Dev Record</a></li>
+          </ul>
+        </section>
+
+        <section class="module" id="vessel-classes" aria-label="Vessel classes">
+          <div class="module-title">Vessel Classes</div>
+          <ul class="menu">
+            <li><a href="#featured-vessel">CTP Corporate Cruiser<sup>™</sup></a></li>
+            <li><a href="#featured-vessel">CTP Del-Tet<sup>™</sup></a></li>
+            <li><a href="#featured-vessel">CTP Gravitic Platform<sup>™</sup></a></li>
+            <li><a href="#featured-vessel">CTP Gravitic Pods<sup>™</sup></a></li>
+            <li><a href="#featured-vessel">CTP Gravitic Sportster<sup>™</sup></a></li>
+            <li><a href="#featured-vessel">CTP Industrial Space Platform<sup>™</sup></a></li>
+            <li><a href="#featured-vessel">CTP Runabouts<sup>™</sup></a></li>
+            <li><a href="#featured-vessel">CTP Scout/Recon<sup>™</sup></a></li>
+            <li><a href="#featured-vessel">CTP Space Cruisers<sup>™</sup></a></li>
+            <li><a href="#featured-vessel">CTP Space Yachts<sup>™</sup></a></li>
+            <li><a href="#featured-vessel">CTP Spaceliners<sup>™</sup></a></li>
+          </ul>
+        </section>
+
+        <section class="module" id="science" aria-label="The science — CTP Sci">
+          <div class="module-title">The Science · CTP Sci</div>
+          <ul class="menu">
+            <li><a href="#vision">CTP</a></li>
+            <li><a href="https://ctp-eos.github.io/" target="_blank" rel="noopener">CTP-EOS</a></li>
+            <li><a href="https://github.com/CTPIDM/ctp-is-disclosure" target="_blank" rel="noopener">CTP is Disclosure</a></li>
+            <li><a href="https://github.com/CTPIDM/ctp-is-disclosure" target="_blank" rel="noopener">CTP is Disclosure Movement (CTP-IDM)</a></li>
+            <li><a href="https://ctp-music.github.io/" target="_blank" rel="noopener">CTP Music</a></li>
+            <li><a href="https://www.linkedin.com/showcase/ctp-university/" target="_blank" rel="noopener">CTP University</a></li>
+            <li><a href="https://ctpverse.github.io/" target="_blank" rel="noopener">CTPVerse Dashboard</a></li>
+            <li><a href="https://ctpverse.github.io/" target="_blank" rel="noopener">Implications Report</a></li>
+          </ul>
+        </section>
+
+        <section class="module" aria-label="CTP Ads">
+          <div class="module-title">CTP Ads</div>
+          <div class="module-body">
+            <div class="ads-note">From the CTPVerse</div>
+            <a class="ad" href="https://ctp-eos.github.io/" target="_blank" rel="noopener">
+              <span class="ad-name">CTP-EOS</span>
+              <span class="ad-line">The disclosure Linux — the operating system gateway to the CTPVerse.</span>
+            </a>
+            <a class="ad" href="https://ctp-music.github.io/" target="_blank" rel="noopener">
+              <span class="ad-name">CTP Music Portal™</span>
+              <span class="ad-line">The community music layer of the CTPVerse, by CTP Energy.</span>
+            </a>
+            <a class="ad" href="https://ctpverse.github.io/" target="_blank" rel="noopener">
+              <span class="ad-name">CTPVerse Dashboard</span>
+              <span class="ad-line">The front door to the CTPVerse — science archive, units and rollout.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="module" aria-label="CTPVerse Sites">
+          <div class="module-title">CTPVerse Sites</div>
+          <div class="module-body" style="line-height:0;"><a class="ctpsites-link" id="ctpsites-link" style="display:block; line-height:0;" href="https://ctpverse.github.io/" target="_blank" rel="noopener" title="CTPVerse Dashboard"><img id="ctpsites-img" src="/assets/sites/ctpverse-org-avatar-mobile.jpg" alt="CTPVerse Dashboard" width="360" height="360" style="display:block; width:100%; height:auto;" loading="lazy" /></a></div>
+        </section>
+      </aside>
+
+<main class="col col-center">
+<section class="module">
+<div class="module-title editor-title">✎ Write — CTP Space Systems Founder Blog</div>
+<div class="module-body">
+<div id="founderEditor">
+
+<div class="editor-bar">
 <button id="newPost">＋ New post</button>
 <span class="meta" id="draftState"></span>
 <span style="flex:1"></span>
 <button id="saveDraft">Save draft</button>
 <button class="primary" id="publish">Publish ▸</button>
-</header>
-<main>
+</div>
+<div class="editor-grid">
 <section class="card">
 <label for="title">Title</label>
 <input id="title" type="text" placeholder="Post title">
@@ -71,9 +290,12 @@ summary{cursor:pointer;font-weight:700;font-size:18px}
 <button data-cmd="insertOrderedList">1. List</button>
 <button id="linkBtn">🔗 Link</button>
 <button id="imgBtn">🖼 Image</button>
+<button id="imgUrlBtn">Image URL</button>
 <button data-cmd="removeFormat">Clear</button>
 <button id="toggleSource">&lt;/&gt; HTML</button>
 </div>
+<input id="imgFile" type="file" accept="image/*" multiple hidden>
+<p class="small">🖼 Image uploads a file from your device — or drag &amp; drop / paste an image into the post. <b>Publish directly</b> uploads image files to this blog; normal Publish embeds small images in the post itself.</p>
 <div id="body" contenteditable="true" aria-label="Post body"></div>
 <textarea id="source" aria-label="HTML source"></textarea>
 <div class="meta"><span id="words">0 words</span> · File: <span id="filename"></span></div>
@@ -85,7 +307,7 @@ summary{cursor:pointer;font-weight:700;font-size:18px}
 <div id="status" role="status"></div>
 <details>
 <summary>Direct publish (optional GitHub token)</summary>
-<p class="small">Normal Publish needs no token: it opens GitHub with the post already filled in — you click <b>Commit changes</b> and it goes live. Direct publish skips that click. Paste a fine-grained GitHub token with Contents read/write on the CTP Space Systems <b>blog</b> repo. It is sent only to api.github.com and stored only in this browser if you tick remember. Never share it.</p>
+<p class="small">Normal Publish needs no token: it opens GitHub with the post already filled in — you click <b>Commit changes</b> and it goes live. Direct publish skips that click and uploads your image files to <b>assets/images/</b> in the CTP Space Systems blog repo. Paste a fine-grained GitHub token with Contents read/write on the CTP Space Systems <b>blog</b> repo. It is sent only to api.github.com and stored only in this browser if you tick remember. Never share it.</p>
 <div class="row"><div><input id="token" type="password" placeholder="github_pat_…" autocomplete="off"></div></div>
 <label class="small"><input type="checkbox" id="remember"> Remember token in this browser</label>
 <div class="actions"><button id="directPublish">Publish directly</button><button id="forgetToken">Forget token</button></div>
@@ -104,7 +326,152 @@ summary{cursor:pointer;font-weight:700;font-size:18px}
 </div>
 <p class="small">Preview is the post content. On the live blog it sits inside the site header, menus and outside modules, in your saved theme.</p>
 </section>
+</div>
+
+</div>
+</div>
+</section>
 </main>
+      <aside class="col col-right">
+                <section class="module" id="ctp-music" aria-label="CTP Music">
+          <div class="module-title"><a href="https://ctp-music.github.io/" target="_blank" rel="noopener">CTP Music</a></div>
+          <div class="module-body">
+            <div class="mp-label">Now Playing</div>
+            <div class="mp-station-row">
+              <button type="button" class="mp-nav" id="mpPrev" aria-label="Previous station">&#8249;</button>
+              <div class="mp-channel-wrap">
+                <div class="mp-group" id="mpGroup">Chillout &amp; Lounge</div>
+                <div class="mp-channel" id="mpChannel">Abstrait</div>
+                <div class="mp-genre"><span id="mpGenreText">Chillout / Lounge</span> · <a id="mpGenreLink" href="https://laut.fm/abstrait" target="_blank" rel="noopener">laut.fm</a></div>
+              </div>
+              <button type="button" class="mp-nav" id="mpNext" aria-label="Next station">&#8250;</button>
+            </div>
+            <iframe id="mpWidget" class="mp-widget" title="CTP Music — laut.fm player" allow="autoplay"></iframe>
+            <div class="mp-fallback" id="mpFallback" hidden>
+              <div class="mp-fallback-name" id="mpFallbackName">Abstrait</div>
+              <div class="mp-fallback-text">Player unreachable — listen on laut.fm</div>
+              <a id="mpFallbackLink" href="https://laut.fm/abstrait" target="_blank" rel="noopener">Listen on laut.fm</a>
+            </div>
+            <div class="mp-status" id="mpStatus">Stream loaded — press play</div>
+            <div class="mp-source"><a id="mpSourceLink" href="https://laut.fm/abstrait" target="_blank" rel="noopener">stream.laut.fm/abstrait</a></div>
+            <p class="mp-note">Player is <a href="https://laut.fm/" target="_blank" rel="noopener">laut.fm</a>'s own — the stream plays inside their widget, not ours.</p>
+            <div class="cdom-head">C-DOMAIN FREQUENCIES</div>
+            <p class="cdom-body">Sounds of consciousness from around the internet. We&rsquo;re building our own streaming stations &mdash; artists are welcome to <a href="mailto:info@ctp-energy.com">get in touch</a> and submit their MP3s for the stream.</p>
+          </div>
+        </section>
+
+        <section class="module status" id="mission-status" aria-label="Mission status">
+          <div class="module-title">Mission Status</div>
+          <div class="module-body">
+            <table>
+              <tr><td class="k">Mission</td><td class="v">Interstellar travel within 10–15 years</td></tr>
+              <tr><td class="k">Propulsion</td><td class="v">CTP Gravitic Propulsion™</td></tr>
+              <tr><td class="k">Science</td><td class="v">Conscious Translational Physics · CTP Energy</td></tr>
+              <tr><td class="k">Sequence</td><td class="v">Capital → Research → Craft</td></tr>
+              <tr><td class="k">Now</td><td class="v">CTP-EOS — the disclosure Linux, MVP first</td></tr>
+              <tr><td class="k">Vessels</td><td class="v">11 vessel classes in the lineup</td></tr>
+              <tr><td class="k">Facility</td><td class="v">200-acre CTP facility — capital phase</td></tr>
+            </table>
+          </div>
+        </section>
+
+        <section class="module promo" id="ecosystem" aria-label="CTPVerse Dashboard">
+          <div class="module-title">CTPVerse Dashboard</div>
+          <div class="module-body">
+            <p class="big">The front door to the CTPVerse</p>
+            <p>News, science, CTP-EOS and the full theme set this portal shares.</p>
+            <a class="btn" href="https://ctpverse.github.io/" target="_blank" rel="noopener">Open the Dashboard</a>
+          </div>
+        </section>
+
+        
+
+        
+<section class="module" id="linkedin" aria-label="CTPVerse LinkedIn pages">
+          <div class="module-title">CTPVerse LinkedIn Pages</div>
+          <div class="module-body">
+            <p style="margin:0 0 10px; color:var(--muted); font-size:13px;">Every CTPVerse page on LinkedIn — company and showcase pages, grouped by division.</p>
+            <div class="li-group">
+              <h4>Core &amp; Energy</h4>
+              <a href="https://www.linkedin.com/company/ctp-energy/" target="_blank" rel="noopener">CTP Energy™</a>
+              <a href="https://www.linkedin.com/company/ctp-energy-drinks" target="_blank" rel="noopener">CTP Energy Drinks™ (CTPED)</a>
+              <a href="https://www.linkedin.com/showcase/ctp-energy-computers" target="_blank" rel="noopener">CTP Energy Computers™ (CTPEC)</a>
+            </div>
+            <div class="li-group">
+              <h4>Software &amp; Operating Systems</h4>
+              <a href="https://www.linkedin.com/showcase/ctp-eos/" target="_blank" rel="noopener">CTP-EOS™</a>
+              <a href="https://www.linkedin.com/showcase/ce-os/" target="_blank" rel="noopener">CE-OS™ (CEOS)</a>
+              <a href="https://linkedin.com/company/ctpeswg" target="_blank" rel="noopener">CTP Energy Software Group™</a>
+              <a href="https://linkedin.com/showcase/ctpeteams" target="_blank" rel="noopener">CTPETEAMS™</a>
+              <a href="http://linkedin.com/showcase/ctuxp" target="_blank" rel="noopener">CTuxP™</a>
+              <a href="https://www.linkedin.com/company/findsp" target="_blank" rel="noopener">FINDSP™</a>
+            </div>
+            <div class="li-group">
+              <h4>Education</h4>
+              <a href="https://www.linkedin.com/showcase/ctp-university/" target="_blank" rel="noopener">CTP University™ (CTPU)</a>
+              <a href="https://www.linkedin.com/company/ctpesot" target="_blank" rel="noopener">CTP Energy School of Thought™ (CTPESOT)</a>
+              <a href="https://www.linkedin.com/company/oort-order" target="_blank" rel="noopener">Ontological Order of the Resonant Triad™ (OORT)</a>
+            </div>
+            <div class="li-group">
+              <h4>Space, Research &amp; Projects</h4>
+              <a href="https://www.linkedin.com/showcase/ctp-space-systems" target="_blank" rel="noopener">CTP Space Systems™ (CTPSS)</a>
+              <a href="https://linkedin.com/showcase/ctp-seti" target="_blank" rel="noopener">CTP SETI™ (CTPSETI)</a>
+              <a href="https://www.linkedin.com/showcase/ctp-matsci" target="_blank" rel="noopener">CTP Materials Sciences™ (CTPMATSci)</a>
+              <a href="https://www.linkedin.com/showcase/ctp-tgp" target="_blank" rel="noopener">CTP: The Great Pyramid Project &amp; Campus™ (CTPTGPPC)</a>
+              <a href="https://www.linkedin.com/showcase/ctp-mesa/" target="_blank" rel="noopener">CTP Mesa™ (CTPEMESA)</a>
+            </div>
+            <div class="li-group">
+              <h4>Living, Health &amp; Community</h4>
+              <a href="https://www.linkedin.com/showcase/ctp-homes" target="_blank" rel="noopener">CTP Homes™ (CTPH)</a>
+              <a href="https://www.linkedin.com/showcase/ctp-holistic-centers/" target="_blank" rel="noopener">CTP Holistic Centers™ (CTPHC)</a>
+              <a href="https://www.linkedin.com/company/ctples" target="_blank" rel="noopener">CTP Longevity Exogenous Systems™ (CTPLES)</a>
+              <a href="https://www.linkedin.com/company/ctp-ess-ric" target="_blank" rel="noopener">CTP Energy Social Services &amp; Reintegration Centers™ (CTPSSRC)</a>
+              <a href="https://www.linkedin.com/company/ctp-eros" target="_blank" rel="noopener">CTP EROS™ (CTPEROS)</a>
+            </div>
+            <div class="li-group">
+              <h4>Media, Sport &amp; Order</h4>
+              <a href="https://linkedin.com/company/ctp-entertainment" target="_blank" rel="noopener">CTP Entertainment™ (CTPENT)</a>
+              <a href="https://www.linkedin.com/showcase/ctp-sports" target="_blank" rel="noopener">CTP Sports™ (CTPS)</a>
+            </div>
+          </div>
+        </section>
+<section class="module" id="club" aria-label="Club CTP">
+          <div class="module-title">Club CTP</div>
+          <div class="module-body">
+            <ul class="lineup" style="margin-top:0; border-top:none;">
+              <li><b>Explorer</b> <span class="role">— Free</span></li>
+              <li><b>Member · Bronze</b> <span class="role">— $5/mo</span></li>
+              <li><b>Premium · Silver</b> <span class="role">— $15/mo</span></li>
+              <li><b>Patron · Gold</b> <span class="role">— $50/mo</span></li>
+              <li><b>Founder's Circle · Platinum</b> <span class="role">— Custom</span></li>
+            </ul>
+            <p style="margin-top:10px;"><a href="https://club-ctp.github.io/" target="_blank" rel="noopener">See the tiers</a></p>
+          </div>
+        </section>
+<section class="module" id="support-ctp-paypal" aria-label="Support CTP via PayPal">
+          <div class="module-title">Support CTP — PayPal</div>
+          <a class="paypal-logo-link" href="https://www.paypal.com/donate?business=ctpenergy@gmail.com" target="_blank" rel="noopener" aria-label="Donate to CTP via PayPal"><span class="paypal-logo" aria-hidden="true"><span class="paypal-mark"><span class="pp pp-dark">P</span><span class="pp pp-light">P</span></span><span class="paypal-word"><span class="pay">Pay</span><span class="pal">Pal</span></span></span></a>
+          <p class="support-subtitle">A separate campaign — direct support via PayPal.</p>
+          <div class="module-body support-body">
+            <p>Support the work directly via PayPal.</p>
+            <p class="support-actions"><a class="btn accent" href="https://www.paypal.com/donate?business=ctpenergy@gmail.com" target="_blank" rel="noopener">Support via PayPal</a></p>
+          </div>
+        </section>
+</aside>
+
+</div>
+    <footer class="site-foot">
+      <span class="f-tag"><b>CTP Space Systems™</b> — CTP Gravitic Propulsion™ spacecraft — interstellar travel within the next 10–15 years.</span>
+      <span>Home: <a href="https://ctp-space-systems.github.io/">ctp-space-systems.github.io</a></span>
+      <span>Contact: <a href="mailto:info@ctp-energy.com">info@ctp-energy.com</a></span>
+      <span>Investors: <a href="mailto:investors@ctp-energy.com">investors@ctp-energy.com</a></span>
+      <span>Media: <a href="mailto:media@ctp-energy.com">media@ctp-energy.com</a></span>
+      <span class="f-right">Conscious Translational Physics · CTP Energy</span>
+    </footer>
+
+</div>
+<script src="/js/ctp-music.js" defer></script>
+<script src="/js/sites-rotator.js" defer></script>
 <script>
 "use strict";
 var BLOG={slug:"ctp-space-systems",org:"CTP-Space-Systems",name:"CTP Space Systems",url:"https://ctp-space-systems.github.io/blog/"};
@@ -121,10 +488,11 @@ t.content.querySelectorAll("*").forEach(function(n){Array.from(n.attributes).for
 if(/^on/i.test(a.name)||(/^(href|src)$/i.test(a.name)&&/^\s*javascript:/i.test(a.value)))n.removeAttribute(a.name)})});
 return t.innerHTML.trim()}
 function bodyHtml(){return cleanHtml(sourceMode?srcEl.value:bodyEl.innerHTML)}
-function postFile(){var tags=labelsEl.value.split(",").map(function(s){return s.trim()}).filter(Boolean);
+function postFileWith(html){var tags=labelsEl.value.split(",").map(function(s){return s.trim()}).filter(Boolean);
 var fm="---\nlayout: post\ntitle: "+JSON.stringify(titleEl.value.trim()||"Untitled")+"\ndate: "+(dateEl.value||today())+"\n";
 if(tags.length)fm+="tags: ["+tags.map(function(t){return JSON.stringify(t)}).join(", ")+"]\n";
-return fm+"---\n\n"+bodyHtml()+"\n"}
+return fm+"---\n\n"+html+"\n"}
+function postFile(){return postFileWith(bodyHtml())}
 function status(html){$("status").innerHTML=html}
 function refresh(){var text=(sourceMode?srcEl.value:bodyEl.innerText)||"";
 $("words").textContent=(text.trim()?text.trim().split(/\s+/).length:0)+" words";
@@ -134,7 +502,9 @@ $("pMeta").textContent=(dateEl.value||today())+" · Resofactor · "+blog().name+
 $("pBody").innerHTML=bodyHtml()||"<p><i>Write the post…</i></p>"}
 function draftKey(){return "founder-blog-draft-"+BLOG.slug}
 function saveDraft(silent){try{localStorage.setItem(draftKey(),JSON.stringify({title:titleEl.value,date:dateEl.value,labels:labelsEl.value,html:bodyHtml(),editingPath:editingPath,editingSha:editingSha,saved:new Date().toISOString()}));
-$("draftState").textContent="Draft saved "+new Date().toLocaleTimeString();if(!silent)status("Draft saved in this browser.")}catch(e){status("Draft could not save: "+e.message)}}
+$("draftState").textContent="Draft saved "+new Date().toLocaleTimeString();if(!silent)status("Draft saved in this browser.")}
+catch(e){$("draftState").textContent="Draft too big to autosave (image) — publish or copy soon";
+if(!silent)status("Draft could not save (browser storage full, likely the image): "+e.message)}}
 var saveTimer=null;
 function autosave(){refresh();clearTimeout(saveTimer);saveTimer=setTimeout(function(){saveDraft(true)},800)}
 function loadDraft(){editingPath=null;editingSha=null;
@@ -143,20 +513,47 @@ if(d){titleEl.value=d.title||"";dateEl.value=d.date||today();labelsEl.value=d.la
 titleEl.value="";dateEl.value=today();labelsEl.value="";bodyEl.innerHTML="";refresh()}
 function validate(){if(!titleEl.value.trim()){status("Give the post a title first.");titleEl.focus();return false}
 if(!bodyHtml()){status("Write the post first.");bodyEl.focus();return false}return true}
+function hasEmbeddedImages(){return /<img[^>]+src="data:/i.test(bodyHtml())}
 function publish(){if(!validate())return;saveDraft(true);var content=postFile();
 var url="https://github.com/"+blog().org+"/blog/"+(editingPath?"edit":"new")+"/main?filename="+encodeURIComponent(filename())+"&value="+encodeURIComponent(content);
-if(url.length>7500){status("This post is long for the GitHub hand-off link. Use <b>Publish directly</b> below, or Copy post file and paste it on GitHub.");return}
+if(url.length>7500){status("This post is long for the GitHub hand-off link"+(hasEmbeddedImages()?" (embedded image)":"")+". Use <b>Publish directly</b> below"+(hasEmbeddedImages()?" — it uploads the image as a file to this blog":"")+", or Copy post file and paste it on GitHub.");return}
 window.open(url,"_blank");
 status("GitHub opened with the post filled in. Click <b>Commit changes</b> there — the post then goes live at <a href='"+blog().url+"' target='_blank'>"+blog().url+"</a> in about a minute.")}
 function b64(s){var bytes=new TextEncoder().encode(s),bin="";bytes.forEach(function(b){bin+=String.fromCharCode(b)});return btoa(bin)}
+function ghHeaders(token){return {"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}}
+async function uploadImages(token,html){
+var t=document.createElement("template");t.innerHTML=html;
+var imgs=Array.from(t.content.querySelectorAll('img[src^="data:"]'));
+for(var i=0;i<imgs.length;i++){var img=imgs[i];
+var name=img.getAttribute("data-upload-name")||("image-"+(i+1)+".jpg");
+var dataUrl=img.getAttribute("src"),comma=dataUrl.indexOf(",");
+if(comma<0)continue;
+status("Uploading image "+(i+1)+" of "+imgs.length+" ("+name+")…");
+var base="assets/images/"+(dateEl.value||today())+"-"+name,path=base,n=2;
+while(true){var chk=await fetch("https://api.github.com/repos/"+blog().org+"/blog/contents/"+path.split("/").map(encodeURIComponent).join("/")+"?ref=main",{headers:ghHeaders(token)});
+if(chk.status===404)break;
+if(!chk.ok)throw new Error("image check failed: HTTP "+chk.status);
+path=base.replace(/(\.[a-z0-9]+)$/i,"-"+n+"$1");n++}
+var r=await fetch("https://api.github.com/repos/"+blog().org+"/blog/contents/"+path.split("/").map(encodeURIComponent).join("/"),
+{method:"PUT",headers:ghHeaders(token),body:JSON.stringify({message:"Upload founder blog image: "+name,content:dataUrl.slice(comma+1),branch:"main"})});
+var data=await r.json().catch(function(){return{}});
+if(!r.ok)throw new Error("image upload failed: "+(data.message||("HTTP "+r.status)));
+img.setAttribute("src","{{ site.baseurl }}/"+path);
+img.removeAttribute("data-upload-name");
+var live=bodyEl.querySelectorAll('img[src^="data:"]');
+live.forEach(function(li){if(li.getAttribute("data-upload-name")===name){li.setAttribute("src","/blog/"+path);li.removeAttribute("data-upload-name")}});
+}
+return cleanHtml(t.innerHTML)}
 async function directPublish(){if(!validate())return;var token=$("token").value.trim();
 if(!token){status("Paste a GitHub token first, or use normal Publish.");return}
 if($("remember").checked){try{localStorage.setItem("founder-blog-gh-token",token)}catch(e){}}
+try{var html=bodyHtml();
+if(hasEmbeddedImages())html=await uploadImages(token,html);
 status("Publishing…");
-var path=filename(),payload={message:(editingPath?"Update":"Publish")+" founder blog post: "+titleEl.value.trim(),content:b64(postFile()),branch:"main"};
+var path=filename(),payload={message:(editingPath?"Update":"Publish")+" founder blog post: "+titleEl.value.trim(),content:b64(postFileWith(html)),branch:"main"};
 if(editingSha)payload.sha=editingSha;
-try{var r=await fetch("https://api.github.com/repos/"+blog().org+"/blog/contents/"+path.split("/").map(encodeURIComponent).join("/"),
-{method:"PUT",headers:{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},body:JSON.stringify(payload)});
+var r=await fetch("https://api.github.com/repos/"+blog().org+"/blog/contents/"+path.split("/").map(encodeURIComponent).join("/"),
+{method:"PUT",headers:ghHeaders(token),body:JSON.stringify(payload)});
 var data=await r.json().catch(function(){return{}});
 if(!r.ok)throw new Error((data.message||("HTTP "+r.status))+(r.status===422?" — file may already exist; load it from Published posts to edit.":""));
 editingPath=path;editingSha=data.content&&data.content.sha;saveDraft(true);
@@ -184,10 +581,46 @@ bodyEl.innerHTML=m[2].trim()}else bodyEl.innerHTML=text;
 editingPath=item.path;editingSha=item.sha;sourceMode=false;srcEl.style.display="none";bodyEl.style.display="block";
 saveDraft(true);refresh();status("Loaded "+item.name+" — Publish updates this post.");window.scrollTo({top:0,behavior:"smooth"})}
 catch(e){status("Could not load post: "+e.message)}}
+function escAttr(s){return s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function insertImageHtml(dataUrl,name,alt){
+var html='<p><img src="'+dataUrl+'" alt="'+escAttr(alt)+'" data-upload-name="'+escAttr(name)+'"></p>';
+if(sourceMode){srcEl.value+=(srcEl.value?"\n":"")+html}
+else{bodyEl.focus();document.execCommand("insertHTML",false,html)}
+autosave();
+status("Image added ("+name+"). Publish directly uploads it as a file to this blog; normal Publish embeds it in the post.")}
+function insertImageFile(file){
+if(!file||!/^image\//.test(file.type)){status("That file is not an image.");return}
+var base=slug(file.name.replace(/\.[^.]+$/,""))||"image";
+var alt=file.name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ");
+if(file.type==="image/gif"||file.type==="image/svg+xml"||file.size<250000&&file.type==="image/png"){
+var ext=file.type==="image/gif"?"gif":file.type==="image/svg+xml"?"svg":"png";
+var rd=new FileReader();
+rd.onload=function(){insertImageHtml(rd.result,base+"."+ext,alt)};
+rd.onerror=function(){status("Could not read that image file.")};
+rd.readAsDataURL(file);return}
+var url=URL.createObjectURL(file),img=new Image();
+img.onload=function(){URL.revokeObjectURL(url);
+var max=1600,scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+var c=document.createElement("canvas");
+c.width=Math.max(1,Math.round(img.naturalWidth*scale));
+c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+var ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);
+ctx.drawImage(img,0,0,c.width,c.height);
+insertImageHtml(c.toDataURL("image/jpeg",0.85),base+".jpg",alt)};
+img.onerror=function(){URL.revokeObjectURL(url);status("Could not read that image file.")};
+img.src=url}
 document.querySelectorAll("[data-cmd]").forEach(function(b){b.onclick=function(){bodyEl.focus();document.execCommand(b.dataset.cmd,false,null);autosave()}});
 document.querySelectorAll("[data-block]").forEach(function(b){b.onclick=function(){bodyEl.focus();document.execCommand("formatBlock",false,b.dataset.block);autosave()}});
 $("linkBtn").onclick=function(){var u=prompt("Link URL");if(u){bodyEl.focus();document.execCommand("createLink",false,u);autosave()}};
-$("imgBtn").onclick=function(){var u=prompt("Image URL (already uploaded)");if(u){bodyEl.focus();document.execCommand("insertImage",false,u);autosave()}};
+$("imgBtn").onclick=function(){$("imgFile").click()};
+$("imgFile").addEventListener("change",function(){Array.from($("imgFile").files).forEach(insertImageFile);$("imgFile").value=""});
+$("imgUrlBtn").onclick=function(){var u=prompt("Image URL (already uploaded)");if(u){bodyEl.focus();document.execCommand("insertImage",false,u);autosave()}};
+bodyEl.addEventListener("paste",function(e){var files=Array.from((e.clipboardData||{}).files||[]).filter(function(f){return /^image\//.test(f.type)});
+if(files.length){e.preventDefault();files.forEach(insertImageFile)}});
+bodyEl.addEventListener("dragover",function(e){e.preventDefault();bodyEl.classList.add("dragover")});
+bodyEl.addEventListener("dragleave",function(){bodyEl.classList.remove("dragover")});
+bodyEl.addEventListener("drop",function(e){e.preventDefault();bodyEl.classList.remove("dragover");
+Array.from((e.dataTransfer||{}).files||[]).forEach(insertImageFile)});
 $("toggleSource").onclick=function(){if(sourceMode){bodyEl.innerHTML=srcEl.value;srcEl.style.display="none";bodyEl.style.display="block";sourceMode=false}
 else{srcEl.value=bodyEl.innerHTML;bodyEl.style.display="none";srcEl.style.display="block";sourceMode=true}refresh()};
 [titleEl,dateEl,labelsEl].forEach(function(el){el.addEventListener("input",autosave)});
