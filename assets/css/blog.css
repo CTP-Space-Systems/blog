@@ -9,3 +9,20 @@
 /* Write link: founder only, hidden until the gate verifies Resofactor. */
 .founder-only{display:none !important}
 body.founder-unlocked .founder-only{display:revert !important}
+
+/* Mobile overflow guard (Dec 27, 2026): article images/media must never
+   push the page wider than the viewport. */
+html,body{overflow-x:clip;max-width:100%}
+.site-shell,.layout,.col,.module,.module-body,.blog-body{min-width:0;max-width:100%}
+.blog-body{overflow-wrap:anywhere}
+.blog-body img,.blog-body picture,.blog-body video,.blog-body iframe,.blog-body figure{max-width:100%!important;height:auto}
+.blog-body img{display:block}
+.blog-body table{display:block;max-width:100%;overflow-x:auto}
+.blog-body pre{max-width:100%;overflow-x:auto}
+@media (max-width:720px){
+.layout{display:flex;flex-direction:column}
+.col-center{order:1;width:100%}
+.col-left{order:2;width:100%}
+.col-right{order:3;width:100%}
+.layout .module{width:100%}
+}
